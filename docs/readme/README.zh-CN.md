@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.oneo.me/zh/locus/"><img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-apps.oneo.me%2Flocus-0969da"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/oneo-me"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-oneo--me-181717?logo=github&logoColor=white"></a>
   <a href="https://oneo.me"><img alt="博客" src="https://img.shields.io/badge/%E5%8D%9A%E5%AE%A2-oneo.me-0969da"></a>
   <a href="https://x.com/oneo666"><img alt="X" src="https://img.shields.io/badge/X-%40oneo666-000000?logo=x&logoColor=white"></a>
