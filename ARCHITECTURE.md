@@ -18,7 +18,7 @@ Locus is one desktop process, written in Go on NSGo, over a folder of Markdown f
 | `source/resources/` | Authoring skill embedded in the app |
 | `source/cmd/legacy-update/` | Release step that lets copies of 0.2026.1 update |
 | `docs/public/` | User documentation in five languages, one folder each, which apps.oneo.me publishes from `main` |
-| `website/` | Static [official website](docs/website.md), independent of the Go module |
+| `website/` | Static [redirects from the old website](docs/website.md), independent of the Go module |
 
 ## Boundaries
 
