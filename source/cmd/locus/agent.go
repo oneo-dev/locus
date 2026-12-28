@@ -182,8 +182,6 @@ func (a *application) agentButton(cx *core.Scope) core.Node {
 }
 
 func (a *application) agentDrawer(cx *core.Scope) core.Node {
-	colors := ui.ColorsOf(cx)
-
 	// Keep the chat subtree stable across unrelated workspace updates (such as
 	// selecting notes) so drafts, scroll position, and chatview.Bind survive.
 	modeKey := core.NewMemo(cx, func() string {
@@ -214,8 +212,7 @@ func (a *application) agentDrawer(cx *core.Scope) core.Node {
 		},
 		Children: []core.Node{
 			core.View{
-				Style:     core.Style{Width: core.Pt(1), Height: core.Pct(100), FlexShrink: core.NoShrink},
-				StyleFunc: ui.Filled(colors.Border),
+				Style: core.Style{Width: core.Pt(1), Height: core.Pct(100), FlexShrink: core.NoShrink, Background: core.ColorBorder},
 			},
 			core.View{
 				TestID:    "agent-drawer",
@@ -225,8 +222,8 @@ func (a *application) agentDrawer(cx *core.Scope) core.Node {
 					Height:     core.Pct(100),
 					MinHeight:  core.Pt(0),
 					FlexShrink: core.NoShrink,
+					Background: core.ColorSurface,
 				},
-				StyleFunc: ui.Filled(colors.Surface),
 				Children: []core.Node{
 					a.agentDrawerHeader(cx),
 					core.View{
@@ -268,7 +265,6 @@ func (a *application) agentDrawer(cx *core.Scope) core.Node {
 }
 
 func (a *application) agentDrawerHeader(cx *core.Scope) core.Node {
-	colors := ui.ColorsOf(cx)
 	return core.View{
 		Style: core.Style{Width: core.Pct(100), FlexShrink: core.NoShrink},
 		Children: []core.Node{
@@ -281,14 +277,13 @@ func (a *application) agentDrawerHeader(cx *core.Scope) core.Node {
 					Gap:        6,
 				},
 				Children: []core.Node{
-					ui.Icon(lucide.Sparkles, 15, colors.Muted),
+					core.Icon{SVG: lucide.Sparkles(), Style: core.Style{Width: core.Pt(15), Height: core.Pt(15), Color: core.ColorTextMuted}},
 					core.Text{
 						ContentFunc: func() string { a.track(); return a.msg().Agent() },
 						MaxLines:    1,
-						Style:       ui.TypeLabel.Merge(core.Style{FontWeight: ui.Bold}),
-						StyleFunc:   ui.Colored(colors.Text),
+						Style:       ui.TypeLabel.Merge(core.Style{FontWeight: ui.Bold, Color: core.ColorText}),
 					},
-					ui.Spacer{},
+					core.Spacer(),
 					ui.IconButton{
 						TestID:    "agent-new-conversation",
 						Icon:      lucide.SquarePen,
@@ -314,15 +309,13 @@ func (a *application) agentDrawerHeader(cx *core.Scope) core.Node {
 				},
 			},
 			core.View{
-				Style:     core.Style{Width: core.Pct(100), Height: core.Pt(1), FlexShrink: core.NoShrink},
-				StyleFunc: ui.Filled(colors.Border),
+				Style: core.Style{Width: core.Pct(100), Height: core.Pt(1), FlexShrink: core.NoShrink, Background: core.ColorBorder},
 			},
 		},
 	}
 }
 
 func (a *application) agentUnconfiguredView(cx *core.Scope) core.Node {
-	colors := ui.ColorsOf(cx)
 	return core.View{
 		TestID: "agent-unconfigured",
 		Style: ui.FillRest.Merge(core.Style{
@@ -332,11 +325,10 @@ func (a *application) agentUnconfiguredView(cx *core.Scope) core.Node {
 			Gap:            12,
 		}),
 		Children: []core.Node{
-			ui.Icon(lucide.Sparkles, 24, colors.Muted),
+			core.Icon{SVG: lucide.Sparkles(), Style: core.Style{Width: core.Pt(24), Height: core.Pt(24), Color: core.ColorTextMuted}},
 			core.Text{
 				ContentFunc: func() string { a.track(); return a.msg().ConfigureAgent() },
-				Style:       ui.TypeBody.Merge(core.Style{TextAlign: core.TextAlignCenter}),
-				StyleFunc:   ui.Colored(colors.Muted),
+				Style:       ui.TypeBody.Merge(core.Style{TextAlign: core.TextAlignCenter, Color: core.ColorTextMuted}),
 			},
 			ui.Button{
 				TestID:   "agent-open-settings",
@@ -349,7 +341,6 @@ func (a *application) agentUnconfiguredView(cx *core.Scope) core.Node {
 }
 
 func (a *application) agentErrorView(cx *core.Scope, message string) core.Node {
-	colors := ui.ColorsOf(cx)
 	return core.View{
 		TestID: "agent-error",
 		Style: ui.FillRest.Merge(core.Style{
@@ -359,11 +350,10 @@ func (a *application) agentErrorView(cx *core.Scope, message string) core.Node {
 			Gap:            12,
 		}),
 		Children: []core.Node{
-			ui.Icon(lucide.CircleAlert, 22, colors.Danger),
+			core.Icon{SVG: lucide.CircleAlert(), Style: core.Style{Width: core.Pt(22), Height: core.Pt(22), Color: core.ColorDanger}},
 			core.Text{
-				Content:   message,
-				Style:     ui.TypeBody.Merge(core.Style{TextAlign: core.TextAlignCenter}),
-				StyleFunc: ui.Colored(colors.Danger),
+				Content: message,
+				Style:   ui.TypeBody.Merge(core.Style{TextAlign: core.TextAlignCenter, Color: core.ColorDanger}),
 			},
 			ui.Button{
 				TestID:   "agent-open-settings",
@@ -493,12 +483,11 @@ func (a *application) agentConversationView(cx *core.Scope, m *chatview.Model, c
 									}
 								},
 								Children: []core.Node{
-									ui.Icon(lucide.CircleAlert, 14, colors.Danger),
+									core.Icon{SVG: lucide.CircleAlert(), Style: core.Style{Width: core.Pt(14), Height: core.Pt(14), Color: core.ColorDanger}},
 									core.Text{
 										ContentFunc: bannerText,
 										Selectable:  core.SelectableOn,
-										Style:       ui.TypeCaption.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-										StyleFunc:   ui.Colored(colors.Danger),
+										Style:       ui.TypeCaption.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorDanger}),
 									},
 								},
 							}
@@ -533,7 +522,6 @@ func (a *application) agentConversationView(cx *core.Scope, m *chatview.Model, c
 }
 
 func (a *application) agentTurnView(cx *core.Scope, m *chatview.Model, convID string, state *chat.ConversationState, tid string) core.Node {
-	colors := ui.ColorsOf(cx)
 	current := func() *transcript.Turn {
 		for _, t := range m.Conversation(convID).Turns {
 			if t.ID == tid {
@@ -562,8 +550,7 @@ func (a *application) agentTurnView(cx *core.Scope, m *chatview.Model, convID st
 			return core.Text{
 				Content:    t.Prompt,
 				Selectable: core.SelectableOn,
-				Style:      ui.TypeBody.Merge(core.Style{FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-				StyleFunc:  ui.Colored(colors.Text),
+				Style:      ui.TypeBody.Merge(core.Style{FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorText}),
 			}
 		},
 		Steps: func() []chat.Step {
@@ -591,12 +578,11 @@ func (a *application) agentTurnView(cx *core.Scope, m *chatview.Model, convID st
 				return core.View{
 					Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6, MinWidth: core.Pt(0)},
 					Children: []core.Node{
-						ui.Icon(lucide.CircleAlert, 14, colors.Danger),
+						core.Icon{SVG: lucide.CircleAlert(), Style: core.Style{Width: core.Pt(14), Height: core.Pt(14), Color: core.ColorDanger}},
 						core.Text{
 							Content:    t.Err,
 							Selectable: core.SelectableOn,
-							Style:      ui.TypeCaption.Merge(core.Style{FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-							StyleFunc:  ui.Colored(colors.Danger),
+							Style:      ui.TypeCaption.Merge(core.Style{FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorDanger}),
 						},
 					},
 				}
@@ -669,8 +655,7 @@ func agentActivity(thoughtLabel, toolLabel string, s *transcript.Segment) chat.A
 				return core.Text{
 					Content:    body,
 					Selectable: core.SelectableOn,
-					Style:      ui.TypeCaption.Merge(core.Style{FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-					StyleFunc:  ui.Colored(ui.ColorsOf(cx).Muted),
+					Style:      ui.TypeCaption.Merge(core.Style{FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorTextMuted}),
 				}
 			}
 		}
@@ -693,8 +678,8 @@ func agentActivity(thoughtLabel, toolLabel string, s *transcript.Segment) chat.A
 					FontFamily: core.FontMonospace,
 					FlexShrink: core.Shrink(1),
 					MinWidth:   core.Pt(0),
+					Color:      core.ColorTextMuted,
 				}),
-				StyleFunc: ui.Colored(ui.ColorsOf(cx).Muted),
 			}
 		}
 	}

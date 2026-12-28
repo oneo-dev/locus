@@ -171,7 +171,6 @@ func (a *application) workspaceBody(cx *core.Scope) core.Node {
 
 func (a *application) left(cx *core.Scope) core.Node {
 	a.ensureScope(cx)
-	colors := ui.ColorsOf(cx)
 	a.rebuildIndex()
 
 	cx.Effect(func() {
@@ -240,10 +239,9 @@ func (a *application) left(cx *core.Scope) core.Node {
 						children := []core.Node{
 							a.noteIcon(cx, n, 14),
 							core.Text{
-								Content:   n.Title,
-								MaxLines:  1,
-								Style:     ui.TypeBody.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-								StyleFunc: ui.Colored(colors.Text),
+								Content:  n.Title,
+								MaxLines: 1,
+								Style:    ui.TypeBody.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorText}),
 							},
 						}
 						if n.Modified {
@@ -254,8 +252,8 @@ func (a *application) left(cx *core.Scope) core.Node {
 									Height:       core.Pt(5),
 									CornerRadius: 2.5,
 									FlexShrink:   core.NoShrink,
+									Background:   core.ColorAccent,
 								},
-								StyleFunc: ui.Filled(colors.Accent),
 							})
 						}
 						return core.View{
@@ -301,7 +299,7 @@ func (a *application) toolbar(cx *core.Scope) []core.Node {
 			Active:         &core.Style{Background: ui.Alpha(colors.Text(), 0.14)},
 		},
 		Children: []core.Node{
-			ui.IconOf(themeIcon, 17, colors.Text),
+			core.Icon{SVGFunc: themeIcon, Style: core.Style{Width: core.Pt(17), Height: core.Pt(17), Color: core.ColorText}},
 		},
 	}
 	var themeItems []core.Node
@@ -347,12 +345,11 @@ func (a *application) toolbar(cx *core.Scope) []core.Node {
 			Then: func(cx *core.Scope) core.Node {
 				return core.Text{
 					ContentFunc: func() string { a.track(); return a.msg().Loading() },
-					Style:       ui.TypeCaption,
-					StyleFunc:   ui.Colored(colors.Muted),
+					Style:       ui.TypeCaption.Merge(core.Style{Color: core.ColorTextMuted}),
 				}
 			},
 		},
-		ui.Spacer{},
+		core.Spacer(),
 		ui.IconButton{
 			TestID: "toolbar-mcp",
 			Icon:   lucide.Radio,
@@ -440,29 +437,26 @@ func (a *application) search(cx *core.Scope) core.Node {
 				BorderColor:  colors.Border(),
 				Color:        colors.Muted(),
 				Hover:        &core.Style{BorderColor: ui.Mix(colors.Border(), colors.Text(), 0.25)},
-				FocusVisible: ui.FocusRing(cx, 0),
+				FocusVisible: ui.FocusRing(0),
 			}
 		},
 		Children: []core.Node{
-			ui.Icon(lucide.Search, 15, colors.Muted),
+			core.Icon{SVG: lucide.Search(), Style: core.Style{Width: core.Pt(15), Height: core.Pt(15), Color: core.ColorTextMuted}},
 			core.Text{
 				ContentFunc: func() string { a.track(); return a.msg().SearchNotes() },
 				MaxLines:    1,
-				Style:       ui.TypeBody.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-				StyleFunc:   ui.Colored(colors.Muted),
+				Style:       ui.TypeBody.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorTextMuted}),
 			},
 			core.Text{
-				Content:   shortcut,
-				MaxLines:  1,
-				Style:     ui.TypeCaption.Merge(core.Style{FlexShrink: core.NoShrink}),
-				StyleFunc: ui.Colored(colors.Faint),
+				Content:  shortcut,
+				MaxLines: 1,
+				Style:    ui.TypeCaption.Merge(core.Style{FlexShrink: core.NoShrink, Color: ui.ColorFaint}),
 			},
 		},
 	}
 }
 
 func (a *application) title(cx *core.Scope) core.Node {
-	colors := ui.ColorsOf(cx)
 	return core.Dynamic(func(cx *core.Scope) core.Node {
 		a.track()
 		a.trackIcons()
@@ -477,11 +471,10 @@ func (a *application) title(cx *core.Scope) core.Node {
 			})
 		}
 		children = append(children, core.Text{
-			Content:   title,
-			MaxLines:  1,
-			Role:      core.RoleHeader,
-			Style:     ui.TypeLabel.Merge(core.Style{FontWeight: ui.Bold, FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-			StyleFunc: ui.Colored(colors.Text),
+			Content:  title,
+			MaxLines: 1,
+			Role:     core.RoleHeader,
+			Style:    ui.TypeLabel.Merge(core.Style{FontWeight: ui.Bold, FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorText}),
 		})
 		return core.View{
 			TestID: "content-title",
@@ -516,7 +509,7 @@ func (a *application) headerActions(cx *core.Scope) []core.Node {
 			Active:         &core.Style{Background: ui.Alpha(colors.Text(), 0.14)},
 		},
 		Children: []core.Node{
-			ui.Icon(lucide.Ellipsis, 17, colors.Text),
+			core.Icon{SVG: lucide.Ellipsis(), Style: core.Style{Width: core.Pt(17), Height: core.Pt(17), Color: core.ColorText}},
 		},
 	}
 
@@ -672,7 +665,6 @@ func (a *application) ensureDocumentParsed() {
 
 func (a *application) content(cx *core.Scope) core.Node {
 	a.ensureScope(cx)
-	colors := ui.ColorsOf(cx)
 
 	return core.View{
 		TestID: "content-area",
@@ -706,12 +698,10 @@ func (a *application) content(cx *core.Scope) core.Node {
 													}
 													return ""
 												},
-												Style:     ui.TypeBody.Merge(core.Style{Padding: core.Edges{Right: 16, Bottom: 12, Left: 16}}),
-												StyleFunc: ui.Colored(colors.Text),
+												Style: ui.TypeBody.Merge(core.Style{Padding: core.Edges{Right: 16, Bottom: 12, Left: 16}, Color: core.ColorText}),
 											},
 											core.View{
-												Style:     core.Style{Width: core.Pct(100), Height: core.Pt(1), FlexShrink: core.NoShrink},
-												StyleFunc: ui.Filled(colors.Border),
+												Style: core.Style{Width: core.Pct(100), Height: core.Pt(1), FlexShrink: core.NoShrink, Background: core.ColorBorder},
 											},
 										},
 									}
@@ -786,7 +776,7 @@ func (a *application) content(cx *core.Scope) core.Node {
 													Children: []core.Node{
 														core.Dynamic(func(cx *core.Scope) core.Node {
 															atmo := deriveNoteAtmosphere(title, cx.Dark())
-															return noteMetadataPanel(cx, summary, meta, atmo.panel.ui())
+															return noteMetadataPanel(summary, meta, atmo.panel.ui())
 														}),
 														ui.TextView{
 															TestID:       "article-markdown",
@@ -809,14 +799,14 @@ func (a *application) content(cx *core.Scope) core.Node {
 											TestID:        "article-scroll-border",
 											PointerEvents: core.PointerEventsNone,
 											Style: core.Style{
-												Position: core.Absolute,
-												Top:      core.Pt(0),
-												Left:     core.Pt(0),
-												Right:    core.Pt(0),
-												Height:   core.Pt(1),
-												ZIndex:   1,
+												Position:   core.Absolute,
+												Top:        core.Pt(0),
+												Left:       core.Pt(0),
+												Right:      core.Pt(0),
+												Height:     core.Pt(1),
+												ZIndex:     1,
+												Background: core.ColorBorder,
 											},
-											StyleFunc: ui.Filled(colors.Border),
 										}
 									},
 								},

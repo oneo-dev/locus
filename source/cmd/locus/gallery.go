@@ -129,7 +129,6 @@ func markdownResources(body string) (map[string]galleryBlock, []string) {
 }
 
 func (a *application) renderGallery(cx *core.Scope, code string) core.Node {
-	colors := ui.ColorsOf(cx)
 	key := normalizeFenceCode(code)
 	return core.Dynamic(func(cx *core.Scope) core.Node {
 		a.trackImages()
@@ -139,9 +138,8 @@ func (a *application) renderGallery(cx *core.Scope, code string) core.Node {
 		}
 		if gallery.Error != "" {
 			return core.Text{
-				Content:   a.galleryErrorText(gallery.Error),
-				Style:     ui.TypeBody,
-				StyleFunc: ui.Colored(colors.Danger),
+				Content: a.galleryErrorText(gallery.Error),
+				Style:   ui.TypeBody.Merge(core.Style{Color: core.ColorDanger}),
 			}
 		}
 		children := make([]core.Node, 0, len(gallery.Items))
@@ -171,13 +169,12 @@ func (a *application) renderGallery(cx *core.Scope, code string) core.Node {
 						Padding:        core.All(10),
 						AlignItems:     core.AlignCenter,
 						JustifyContent: core.JustifyCenter,
+						Background:     ui.ColorInset,
 					},
-					StyleFunc: ui.Filled(colors.Inset),
 					Children: []core.Node{
 						core.Text{
-							Content:   item.Alt + "\n" + a.msg().ImageUnavailable(),
-							Style:     ui.TypeCaption.Merge(core.Style{TextAlign: core.TextAlignCenter}),
-							StyleFunc: ui.Colored(colors.Muted),
+							Content: item.Alt + "\n" + a.msg().ImageUnavailable(),
+							Style:   ui.TypeCaption.Merge(core.Style{TextAlign: core.TextAlignCenter, Color: core.ColorTextMuted}),
 						},
 					},
 				}
@@ -225,8 +222,8 @@ func floatingDiscButton(icon func() *core.SVG, label string, onPress func(), tes
 		Variant:  ui.IconButtonFilled,
 		Size:     36,
 		IconSize: 18,
-		Fill:     ui.Fixed(core.RGBA(0x000000, 0.55)),
-		Tint:     ui.Fixed(core.RGB(0xFFFFFF)),
+		Fill:     func() core.Color { return core.RGBA(0x000000, 0.55) },
+		Tint:     func() core.Color { return core.RGB(0xFFFFFF) },
 		OnPress:  onPress,
 		TestID:   testID,
 	}

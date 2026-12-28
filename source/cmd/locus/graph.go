@@ -195,7 +195,7 @@ func (a *application) graphDialog(cx *core.Scope) core.Node {
 			Active:         &core.Style{Background: core.RGBA(0x000000, 0.8)},
 		},
 		Children: []core.Node{
-			ui.Icon(lucide.SlidersHorizontal, 18, ui.Fixed(core.RGB(0xFFFFFF))),
+			core.Icon{SVG: lucide.SlidersHorizontal(), Style: core.Style{Width: core.Pt(18), Height: core.Pt(18), Color: core.RGB(0xFFFFFF)}},
 		},
 	}
 	return base.Dialog{

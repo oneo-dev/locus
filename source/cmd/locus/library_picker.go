@@ -8,7 +8,6 @@ import (
 // libraryPicker shows the centered library-selection page inside PlainShell
 // without changing the workspace's sidebar presentation.
 func (a *application) libraryPicker(cx *core.Scope) core.Node {
-	colors := ui.ColorsOf(cx)
 	return ui.PlainShell{
 		TestID: "library-picker",
 		Content: []core.Node{
@@ -21,19 +20,16 @@ func (a *application) libraryPicker(cx *core.Scope) core.Node {
 				}),
 				Children: []core.Node{
 					core.Text{
-						Content:   "Locus",
-						Style:     ui.TypeHeading,
-						StyleFunc: ui.Colored(colors.Text),
+						Content: "Locus",
+						Style:   ui.TypeHeading.Merge(core.Style{Color: core.ColorText}),
 					},
 					core.Text{
 						ContentFunc: func() string { a.track(); return a.msg().ChooseALibrary() },
-						Style:       ui.TypeTitle,
-						StyleFunc:   ui.Colored(colors.Text),
+						Style:       ui.TypeTitle.Merge(core.Style{Color: core.ColorText}),
 					},
 					core.Text{
 						ContentFunc: func() string { a.track(); return a.msg().OpenAMarkdownLibrary() },
-						Style:       ui.TypeBody.Merge(core.Style{TextAlign: core.TextAlignCenter}),
-						StyleFunc:   ui.Colored(colors.Muted),
+						Style:       ui.TypeBody.Merge(core.Style{TextAlign: core.TextAlignCenter, Color: core.ColorTextMuted}),
 					},
 					ui.Button{
 						TextFunc: func() string { a.track(); return a.msg().OpenLibrary() },

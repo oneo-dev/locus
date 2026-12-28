@@ -63,12 +63,11 @@ func noteMetadataScalar(node *yaml.Node) string {
 }
 
 // Summary and recursive YAML rows share one surface, as in note_metadata.rs.
-func noteMetadataPanel(cx *core.Scope, summary string, node *yaml.Node, color core.Color) core.Node {
+func noteMetadataPanel(summary string, node *yaml.Node, color core.Color) core.Node {
 	fields := noteMetadataFields(node, true)
 	if strings.TrimSpace(summary) == "" && len(fields) == 0 {
 		return nil
 	}
-	colors := ui.ColorsOf(cx)
 	var children []core.Node
 	if strings.TrimSpace(summary) != "" {
 		children = append(children, core.Text{
@@ -79,8 +78,8 @@ func noteMetadataPanel(cx *core.Scope, summary string, node *yaml.Node, color co
 				Padding:    core.Symmetric(8, 14),
 				FontSize:   14,
 				LineHeight: 21,
+				Color:      core.ColorText,
 			},
-			StyleFunc: ui.Colored(colors.Text),
 		})
 	}
 	if len(fields) > 0 {
@@ -90,7 +89,7 @@ func noteMetadataPanel(cx *core.Scope, summary string, node *yaml.Node, color co
 				MinWidth: core.Pt(0),
 				Padding:  core.Symmetric(4, 0),
 			},
-			Children: noteMetadataList(cx, fields, 0),
+			Children: noteMetadataList(fields, 0),
 		})
 	}
 	return core.View{
@@ -106,8 +105,7 @@ func noteMetadataPanel(cx *core.Scope, summary string, node *yaml.Node, color co
 	}
 }
 
-func noteMetadataList(cx *core.Scope, fields []noteMetadataField, depth int) []core.Node {
-	colors := ui.ColorsOf(cx)
+func noteMetadataList(fields []noteMetadataField, depth int) []core.Node {
 	maxRunes := 0
 	for _, field := range fields {
 		for _, line := range strings.Split(field.label, "\n") {
@@ -122,7 +120,7 @@ func noteMetadataList(cx *core.Scope, fields []noteMetadataField, depth int) []c
 		var valueChildren []core.Node
 		children := noteMetadataFields(field.value, false)
 		if len(children) > 0 && depth < 32 {
-			valueChildren = noteMetadataList(cx, children, depth+1)
+			valueChildren = noteMetadataList(children, depth+1)
 		} else {
 			valueChildren = []core.Node{core.Text{
 				Content: noteMetadataScalar(field.value),
@@ -132,8 +130,8 @@ func noteMetadataList(cx *core.Scope, fields []noteMetadataField, depth int) []c
 					Padding:    core.Symmetric(2, 14),
 					FontSize:   12,
 					LineHeight: 18,
+					Color:      core.ColorText,
 				},
-				StyleFunc: ui.Colored(colors.Text),
 			}}
 		}
 		rows = append(rows, core.View{
@@ -153,8 +151,8 @@ func noteMetadataList(cx *core.Scope, fields []noteMetadataField, depth int) []c
 						FontSize:   12,
 						FontWeight: ui.Medium,
 						LineHeight: 18,
+						Color:      core.ColorTextMuted,
 					},
-					StyleFunc: ui.Colored(colors.Muted),
 				},
 				core.View{
 					Style: core.Style{
