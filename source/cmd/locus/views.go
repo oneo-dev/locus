@@ -729,7 +729,10 @@ func (a *application) content(cx *core.Scope) core.Node {
 						doc := a.parsedDoc
 
 						return core.View{
-							Style: ui.FillRest.Merge(core.Style{Position: core.Relative}),
+							// A Dynamic hands its native views on by TestID. Naming the
+							// note opens each one at its top, and a redraw stays in place.
+							TestID: "article:" + a.model.Root + ":" + a.model.Selected,
+							Style:  ui.FillRest.Merge(core.Style{Position: core.Relative}),
 							Children: []core.Node{
 								core.Scroll{
 									TestID: "article-scroll",

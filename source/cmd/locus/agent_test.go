@@ -104,7 +104,7 @@ func TestAgentDrawerConfiguredSendAndReceive(t *testing.T) {
 		}
 		w.Header().Set("Content-Type", "text/event-stream")
 		flusher, _ := w.(http.Flusher)
-		chunk := `{"id":"chatcmpl-ui-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant","content":"Reply from fake OpenAI."},"finish_reason":null}]}`
+		chunk := `{"id":"chatcmpl-ui-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant","content":"Reply from fake OpenAI.` + strings.Repeat(`\n\nMore.`, 80) + `"},"finish_reason":null}]}`
 		done := `{"id":"chatcmpl-ui-1","object":"chat.completion.chunk","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}`
 		fmt.Fprintf(w, "data: %s\n\ndata: %s\n\ndata: [DONE]\n\n", chunk, done)
 		if flusher != nil {
@@ -174,11 +174,22 @@ func TestAgentDrawerConfiguredSendAndReceive(t *testing.T) {
 		t.Fatal("expected fake OpenAI server to be called")
 	}
 
+	// The reply leaves the transcript scrolled to its end.
+	offset := func() core.Points { return app.Find("id:agent-conversation").Children[0].Offset.Y }
+	app.WaitUntil(2*time.Second, func() bool { return offset() > 0 })
+	app.Type("id:agent-composer-input", "Unsent draft")
+
 	// Starting a new conversation resets the transcript cleanly.
 	app.Press("id:agent-new-conversation")
 	app.WaitUntil(2*time.Second, func() bool {
 		return a.agentConvID != "" && a.agentConvID != firstConv && !hasText(app, "Reply from fake OpenAI.")
 	})
+	if got := offset(); got != 0 {
+		t.Fatalf("new conversation opened scrolled to %v", got)
+	}
+	if got := app.Find("id:agent-composer-input").Text; got != "" {
+		t.Fatalf("new conversation kept the draft %q", got)
+	}
 
 	// Switching libraries closes the drawer and tears down the previous runtime.
 	app.Post(func() { a.openLibrary(otherLibDir) })

@@ -45,8 +45,9 @@ func TestArticleHeaderFollowsScroll(t *testing.T) {
 				app.Settle()
 				return y
 			}
+			offset := func() core.Points { return app.Find("id:article-scroll").Offset.Y }
 			app.ScrollTo("id:article-scroll", core.Point{Y: 120})
-			if readScrollY() <= 0 {
+			if readScrollY() <= 0 || offset() <= 0 {
 				t.Fatal("article did not scroll")
 			}
 			app.Find("id:article-scroll-border")
@@ -58,6 +59,11 @@ func TestArticleHeaderFollowsScroll(t *testing.T) {
 
 			app.ScrollTo("id:article-scroll", core.Point{Y: 120})
 			app.Find("id:article-scroll-border")
+			app.Post(a.invalidate)
+			app.Settle()
+			if offset() != 120 {
+				t.Fatalf("redrawing the same note moved it to %v", offset())
+			}
 
 			app.Post(func() {
 				a.model.Selected = "two"
@@ -66,6 +72,9 @@ func TestArticleHeaderFollowsScroll(t *testing.T) {
 			app.Settle()
 			if readScrollY() != 0 || app.Exists("id:article-scroll-border") {
 				t.Fatal("changing note did not reset scroll state")
+			}
+			if offset() != 0 {
+				t.Fatalf("changing note opened it scrolled to %v", offset())
 			}
 
 			app.ScrollTo("id:article-scroll", core.Point{Y: 120})
@@ -78,6 +87,9 @@ func TestArticleHeaderFollowsScroll(t *testing.T) {
 			app.Settle()
 			if readScrollY() != 0 || app.Exists("id:article-scroll-border") {
 				t.Fatal("changing library did not reset scroll state")
+			}
+			if offset() != 0 {
+				t.Fatalf("changing library opened it scrolled to %v", offset())
 			}
 		})
 	}
