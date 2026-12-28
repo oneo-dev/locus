@@ -1,6 +1,6 @@
 # Locus
 
-Locus is a local-first Markdown notebook written in Go with NSGo. Read [ARCHITECTURE.md](ARCHITECTURE.md) before coding, then the relevant subjects. Go commands run in `source/`.
+Locus is a local-first Markdown notebook written in Go with NSGo. Its website is https://apps.oneo.me/locus/. Read [ARCHITECTURE.md](ARCHITECTURE.md) before coding, then the relevant subjects. Go commands run in `source/`.
 
 ## Principles
 
