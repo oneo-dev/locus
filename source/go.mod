@@ -6,7 +6,7 @@ require (
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/nsgo-dev/nsgo v0.8.0
-	github.com/nsgo-dev/nsgo-agio v0.5.2-0.20261227223427-e64c5d47b43d
+	github.com/nsgo-dev/nsgo-agio v0.5.2-0.20261228182033-f17498e60058
 	github.com/yuin/goldmark v1.8.7
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/image v0.49.0
