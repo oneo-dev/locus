@@ -52,7 +52,9 @@
 2. 用任意编辑器在其中新建一个包含 `index.md` 的文件夹，笔记就会出现在侧栏。
 3. 按 `Command/Ctrl+F` 快速跳转到笔记或命令。
 4. 要使用内置 Agent，先在**设置 → Agent** 中填写 API 密钥和模型，再按 `Command/Ctrl+Shift+A`。
-5. 要连接其他 Agent，请参阅 [MCP 接入](../mcp.md)。
+5. 要连接其他 Agent，请参阅 [MCP 接入](../public/zh/mcp.md)。
+
+整理笔记、画布、设置等更多内容，请阅读[用户文档](../public/zh/index.md)。
 
 内置 Agent 能以你的用户权限运行 Shell 命令并修改文件。建议用 Git 管理文档库，方便检查或撤销它的修改；Locus 会标出有未提交更改的笔记。
 

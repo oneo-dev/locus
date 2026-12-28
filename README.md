@@ -52,7 +52,9 @@ Releases are not signed with an Apple or Microsoft certificate, so the first lau
 2. Create a folder inside it with an `index.md` file, using any editor. The note appears in the sidebar.
 3. Press `Command/Ctrl+F` to jump to a note or command.
 4. To use the built-in Agent, enter an API key and model in **Settings → Agent**, then press `Command/Ctrl+Shift+A`.
-5. To connect another Agent, follow [MCP access](docs/mcp.md).
+5. To connect another Agent, follow [MCP access](docs/public/en/mcp.md).
+
+The [user documentation](docs/public/en/index.md) covers organizing notes, canvases, settings and more.
 
 The built-in Agent can run shell commands and change files with your user account's permissions. Keep your library in Git to review or undo its edits; Locus marks notes with uncommitted changes.
 
