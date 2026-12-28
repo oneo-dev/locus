@@ -31,4 +31,4 @@ The server is off by default and always binds loopback. It also checks the reque
 
 It is stateless, so a client keeps working after Locus restarts. Changing the library or applying connection settings replaces the listener, and a failed bind is reported in Settings.
 
-[MCP access](../mcp.md) explains how to connect a client.
+[MCP access](../public/en/mcp.md) explains how to connect a client.

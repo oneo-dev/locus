@@ -13,7 +13,7 @@ Locus is a local-first Markdown notebook written in Go with NSGo. Read [ARCHITEC
 - Manage UI translations with NSGo native i18n (`source/cmd/locus/locales/*.yaml` and `go tool nsgo i18n`).
 - Keep the embedded authoring skill in `source/resources/skills/locus/`.
 - Tests use `nsgotest` and temporary libraries and storage, never the user's library or `~/.locus/`.
-- Write code comments and all documentation in English, except README translations under `docs/readme/`; locale catalogs and test fixtures are product content.
+- Write code comments and all documentation in English, except translations under `docs/readme/` and `docs/public/`; locale catalogs and test fixtures are product content.
 
 ## Working with the user
 
@@ -41,4 +41,5 @@ Locus is a local-first Markdown notebook written in Go with NSGo. Read [ARCHITEC
 - At release time, rewrite `CHANGELOG.md` from `changelog.d/` using one flat level of `###` headings.
 - Never add roadmap files to the repository. Track planned work and platform gaps in GitHub Issues.
 - Keep root `README.md` and `docs/readme/README.zh-CN.md` equivalent and update both in the same change.
+- Write user documentation in `docs/public/en/`, then update every language in the same change, with interface names from its locale catalog.
 - Keep documentation on the code branch and reconcile it during merges.
