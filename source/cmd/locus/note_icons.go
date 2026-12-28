@@ -9,7 +9,6 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
-	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/oneo-dev/locus/internal/library"
 )
 
@@ -44,7 +43,6 @@ func (a *application) noteIcon(cx *core.Scope, n *library.Note, size core.Points
 	if n == nil {
 		return nil
 	}
-	colors := ui.ColorsOf(cx)
 	if bitmap := a.noteIcons[n.Path]; bitmap != nil {
 		return core.Image{
 			Source:     bitmap.source,
@@ -76,7 +74,7 @@ func (a *application) noteIcon(cx *core.Scope, n *library.Note, size core.Points
 	} else if n.Canvas != "" {
 		icon = lucide.PanelsTopLeft
 	}
-	return ui.Icon(icon, size, colors.Muted)
+	return core.Icon{SVG: icon(), Style: core.Style{Width: core.Pt(size), Height: core.Pt(size), Color: core.ColorTextMuted}}
 }
 
 func iconImagePath(n *library.Note) string {

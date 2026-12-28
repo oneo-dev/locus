@@ -5,8 +5,8 @@ go 1.27.5
 require (
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
-	github.com/nsgo-dev/nsgo v0.7.0
-	github.com/nsgo-dev/nsgo-agio v0.5.2-0.20261219174354-8727addcbded
+	github.com/nsgo-dev/nsgo v0.8.0
+	github.com/nsgo-dev/nsgo-agio v0.5.2-0.20261227223427-e64c5d47b43d
 	github.com/yuin/goldmark v1.8.7
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/image v0.49.0
@@ -28,7 +28,7 @@ require (
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
 	github.com/sergi/go-diff v1.4.5 // indirect
-	github.com/yldm-tech/ai-logo/nsgo v1.22.0 // indirect
+	github.com/yldm-ai/ai-logo/nsgo v1.24.0 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/mod v0.44.0 // indirect

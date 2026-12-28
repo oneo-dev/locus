@@ -114,7 +114,6 @@ func (a *application) settings(cx *core.Scope, narrow func() bool) core.Node {
 
 func (a *application) buildSettings(cx *core.Scope, narrow func() bool) core.Node {
 	m := a.msg()
-	colors := ui.ColorsOf(cx)
 	item := func(id, title string, control core.Node) ui.SettingsItem {
 		return ui.SettingsItem{ID: id, Title: title, Control: control}
 	}
@@ -276,8 +275,7 @@ func (a *application) buildSettings(cx *core.Scope, narrow func() bool) core.Nod
 							}
 							return status
 						},
-						Style:     ui.TypeBody.Merge(core.Style{Width: core.Pt(192)}),
-						StyleFunc: ui.Colored(colors.Muted),
+						Style: ui.TypeBody.Merge(core.Style{Width: core.Pt(192), Color: core.ColorTextMuted}),
 					}),
 				},
 			}},

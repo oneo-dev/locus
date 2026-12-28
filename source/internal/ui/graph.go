@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"encoding/binary"
 	"math"
 	"slices"
 
@@ -423,7 +424,7 @@ func graphDataSignature(data GraphData, pal GraphPalette, dark bool) string {
 	} else {
 		b = append(b, 'L')
 	}
-	b = appendUint32(b, uint32(pal.NodeFill))
+	b = binary.BigEndian.AppendUint64(b, uint64(pal.NodeFill))
 	b = appendUint32(b, uint32(len(data.Nodes)))
 	for _, n := range data.Nodes {
 		b = append(b, n.ID...)
@@ -437,8 +438,8 @@ func graphDataSignature(data GraphData, pal GraphPalette, dark bool) string {
 		} else {
 			b = append(b, '0')
 		}
-		b = appendUint32(b, uint32(n.Color))
-		b = appendUint32(b, uint32(n.LabelColor))
+		b = binary.BigEndian.AppendUint64(b, uint64(n.Color))
+		b = binary.BigEndian.AppendUint64(b, uint64(n.LabelColor))
 	}
 	b = appendUint32(b, uint32(len(data.Edges)))
 	for _, e := range data.Edges {
@@ -771,7 +772,10 @@ func (g GraphView) Render(cx *core.Scope) core.Node {
 		emptyView = core.View{
 			TestID: childTestID(g.TestID, "empty"),
 			Children: []core.Node{
-				nsui.Text("No notes to show.", 13, nsui.Regular, nsui.ColorsOf(cx).Muted),
+				core.Text{
+					Content: "No notes to show.",
+					Style:   core.Style{FontSize: 13, FontWeight: nsui.Regular, Color: core.ColorTextMuted},
+				},
 			},
 		}
 	}

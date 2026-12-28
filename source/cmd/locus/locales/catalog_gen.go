@@ -321,65 +321,535 @@ var keyOfText = [numTexts]string{
 	"working",
 }
 
-// textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts("AboutAgentAgent panelAsk about your notes…AgentAPI keyAPI URLAppearanceApplicationApply connectionLocus checks once a day and tells you when a new version is available.BackCheck for Updates…Check for updates automaticallyCheck for updatesChecking…Checking for updates…Choose a libraryCloseClose settingsConfigure an OpenAI-compatible API URL, API key, and model in Settings to start chatting.Copy referenceCould not show attachmentsdarkDevelopment buildDownload and installDownload and install updates automaticallyDownloading update…Edit noteEditorEnable read-only discoveryExport canvasExport directoryExportedFileForwardGeneralIcon updatedIcon upload failedImage unavailableInclude at least one image in the gallery.Include only local images with alt text in the gallery.IntegrationsJump to latestLanguageLast checkedLibrarylightLoading…ModelModified filesMore actionsNew conversationNew versionNo matching settings.No notes to show.No visible notes. Notes use a directory containing index.md.Not checked yetOpen a Markdown library to start reading.Open Agent settingsOpen directoryOpen libraryPortRefreshRelation graphRelation graph optionsRelease historyRelease notesRestartRestart Locus to finish updating.Restart to updateSearch notesSearch resultsSearch settingsSearch settings…Select a note in the sidebar.Select librarySendSettingsSettings categoryShow attachmentsSoftware updateStatusStopStoppedsystemThemeThis build does not update itself.ThoughtToolLocus is up to date.DetailsUpdate failedUpdatesUpdates found in the background install without asking and run at the next launch.Upload iconUse only assets/filename links with matching filenames.VersionViewvisual-studio-codeWorkedWorking…",
-	[]uint16{
-		5, 5, 11, 23, 5, 7, 7, 10, 11, 16, 70, 4, 20, 31, 17, 11,
-		23, 16, 5, 14, 89, 14, 26, 4, 17, 20, 42, 21, 9, 6, 26, 13,
-		16, 8, 4, 7, 7, 12, 18, 17, 42, 55, 12, 14, 8, 12, 7, 5,
-		10, 5, 14, 12, 16, 11, 21, 17, 60, 15, 41, 19, 14, 12, 4, 7,
-		14, 22, 15, 13, 7, 33, 17, 12, 14, 15, 18, 29, 14, 4, 8, 17,
-		16, 15, 6, 4, 7, 6, 5, 34, 7, 4, 20, 7, 13, 7, 82, 11,
-		55, 7, 4, 18, 6, 10,
-	})
+// textsEn are the messages without arguments in en, one a line.
+var textsEn = i18n.NewTextLines(`
+About
+Agent
+Agent panel
+Ask about your notes…
+Agent
+API key
+API URL
+Appearance
+Application
+Apply connection
+Locus checks once a day and tells you when a new version is available.
+Back
+Check for Updates…
+Check for updates automatically
+Check for updates
+Checking…
+Checking for updates…
+Choose a library
+Close
+Close settings
+Configure an OpenAI-compatible API URL, API key, and model in Settings to start chatting.
+Copy reference
+Could not show attachments
+dark
+Development build
+Download and install
+Download and install updates automatically
+Downloading update…
+Edit note
+Editor
+Enable read-only discovery
+Export canvas
+Export directory
+Exported
+File
+Forward
+General
+Icon updated
+Icon upload failed
+Image unavailable
+Include at least one image in the gallery.
+Include only local images with alt text in the gallery.
+Integrations
+Jump to latest
+Language
+Last checked
+Library
+light
+Loading…
+Model
+Modified files
+More actions
+New conversation
+New version
+No matching settings.
+No notes to show.
+No visible notes. Notes use a directory containing index.md.
+Not checked yet
+Open a Markdown library to start reading.
+Open Agent settings
+Open directory
+Open library
+Port
+Refresh
+Relation graph
+Relation graph options
+Release history
+Release notes
+Restart
+Restart Locus to finish updating.
+Restart to update
+Search notes
+Search results
+Search settings
+Search settings…
+Select a note in the sidebar.
+Select library
+Send
+Settings
+Settings category
+Show attachments
+Software update
+Status
+Stop
+Stopped
+system
+Theme
+This build does not update itself.
+Thought
+Tool
+Locus is up to date.
+Details
+Update failed
+Updates
+Updates found in the background install without asking and run at the next launch.
+Upload icon
+Use only assets/filename links with matching filenames.
+Version
+View
+visual-studio-code
+Worked
+Working…
+`)
 
-// textsJa are the messages without arguments in ja.
-var textsJa = i18n.NewTexts("情報AgentAgent パネルノートについて質問する…AgentAPI キーAPI URL外観アプリケーション接続を適用Locus は 1 日に 1 回確認し、新しいバージョンがあればお知らせします。戻るアップデートを確認…アップデートを自動的に確認アップデートを確認確認中…アップデートを確認中…ノートライブラリを選択閉じる設定を閉じるチャットを始めるには、設定で OpenAI 互換の API URL、API キー、モデルを設定してください。参照をコピー添付ファイルを表示できませんダーク開発ビルドダウンロードしてインストールアップデートを自動的にダウンロードしてインストールアップデートをダウンロード中…ノートを編集エディタ読み取り専用の検出を有効にするキャンバスを書き出す書き出しフォルダ書き出し済みファイル進む一般アイコンを更新しましたアイコンをアップロードできませんでした画像を表示できませんギャラリーに画像を 1 枚以上追加してください。ギャラリーには代替テキスト付きのローカル画像だけを含めてください。連携最新へ移動言語最終確認ライブラリライト読み込み中…モデル変更されたファイルその他の操作新しい会話新しいバージョン一致する設定はありません。表示できるノートがありません。表示できるノートがありません。ノートは index.md を含むディレクトリです。未確認Markdown ライブラリを開いて読み始めます。Agent 設定を開くフォルダを開くライブラリを開くポート再読み込み関係グラフ関係グラフのオプションリリース履歴リリースノート再起動Locus を再起動するとアップデートが完了します。再起動してアップデートノートを検索検索結果設定を検索設定を検索…サイドバーでノートを選択してください。ライブラリを選択送信設定設定カテゴリ添付ファイルを表示ソフトウェアアップデートステータス停止停止システムに従うテーマこのビルドは自動でアップデートできません。思考ツールLocus は最新です。詳細アップデートに失敗しましたアップデートバックグラウンドで見つかったアップデートは確認なしでインストールされ、次回の起動時に反映されます。アイコンをアップロードassets/ファイル名 形式のリンクだけを使い、リンク文字はファイル名と一致させてください。バージョン表示VS Code完了処理中…",
-	[]uint16{
-		6, 5, 15, 36, 5, 10, 7, 6, 24, 15, 96, 6, 30, 39, 27, 12,
-		33, 33, 9, 18, 122, 18, 42, 9, 15, 42, 75, 45, 18, 12, 45, 30,
-		24, 18, 12, 6, 6, 33, 57, 30, 66, 99, 6, 15, 6, 12, 15, 9,
-		18, 9, 27, 18, 15, 24, 39, 45, 103, 9, 57, 21, 21, 24, 9, 15,
-		15, 33, 18, 21, 9, 66, 33, 18, 12, 15, 18, 57, 24, 6, 6, 18,
-		27, 36, 15, 6, 6, 21, 9, 63, 6, 9, 24, 6, 39, 18, 147, 33,
-		125, 15, 6, 7, 6, 12,
-	})
+// textsJa are the messages without arguments in ja, one a line.
+var textsJa = i18n.NewTextLines(`
+情報
+Agent
+Agent パネル
+ノートについて質問する…
+Agent
+API キー
+API URL
+外観
+アプリケーション
+接続を適用
+Locus は 1 日に 1 回確認し、新しいバージョンがあればお知らせします。
+戻る
+アップデートを確認…
+アップデートを自動的に確認
+アップデートを確認
+確認中…
+アップデートを確認中…
+ノートライブラリを選択
+閉じる
+設定を閉じる
+チャットを始めるには、設定で OpenAI 互換の API URL、API キー、モデルを設定してください。
+参照をコピー
+添付ファイルを表示できません
+ダーク
+開発ビルド
+ダウンロードしてインストール
+アップデートを自動的にダウンロードしてインストール
+アップデートをダウンロード中…
+ノートを編集
+エディタ
+読み取り専用の検出を有効にする
+キャンバスを書き出す
+書き出しフォルダ
+書き出し済み
+ファイル
+進む
+一般
+アイコンを更新しました
+アイコンをアップロードできませんでした
+画像を表示できません
+ギャラリーに画像を 1 枚以上追加してください。
+ギャラリーには代替テキスト付きのローカル画像だけを含めてください。
+連携
+最新へ移動
+言語
+最終確認
+ライブラリ
+ライト
+読み込み中…
+モデル
+変更されたファイル
+その他の操作
+新しい会話
+新しいバージョン
+一致する設定はありません。
+表示できるノートがありません。
+表示できるノートがありません。ノートは index.md を含むディレクトリです。
+未確認
+Markdown ライブラリを開いて読み始めます。
+Agent 設定を開く
+フォルダを開く
+ライブラリを開く
+ポート
+再読み込み
+関係グラフ
+関係グラフのオプション
+リリース履歴
+リリースノート
+再起動
+Locus を再起動するとアップデートが完了します。
+再起動してアップデート
+ノートを検索
+検索結果
+設定を検索
+設定を検索…
+サイドバーでノートを選択してください。
+ライブラリを選択
+送信
+設定
+設定カテゴリ
+添付ファイルを表示
+ソフトウェアアップデート
+ステータス
+停止
+停止
+システムに従う
+テーマ
+このビルドは自動でアップデートできません。
+思考
+ツール
+Locus は最新です。
+詳細
+アップデートに失敗しました
+アップデート
+バックグラウンドで見つかったアップデートは確認なしでインストールされ、次回の起動時に反映されます。
+アイコンをアップロード
+assets/ファイル名 形式のリンクだけを使い、リンク文字はファイル名と一致させてください。
+バージョン
+表示
+VS Code
+完了
+処理中…
+`)
 
-// textsKo are the messages without arguments in ko.
-var textsKo = i18n.NewTexts("정보AgentAgent 패널노트에 대해 질문하세요…AgentAPI 키API URL모양애플리케이션연결 적용Locus는 하루에 한 번 확인하고 새 버전이 있으면 알려 줍니다.뒤로업데이트 확인…자동으로 업데이트 확인업데이트 확인확인 중…업데이트 확인 중…노트 라이브러리 선택닫기설정 닫기대화를 시작하려면 설정에서 OpenAI 호환 API URL, API 키 및 모델을 구성하세요.참조 복사첨부 파일을 표시할 수 없습니다다크개발 빌드다운로드 및 설치자동으로 업데이트 다운로드 및 설치업데이트 다운로드 중…노트 편집편집기읽기 전용 탐색 사용캔버스 내보내기내보내기 폴더내보냄파일앞으로일반아이콘을 업데이트했습니다아이콘 업로드 실패이미지를 사용할 수 없음갤러리에 이미지를 하나 이상 추가하세요.갤러리에는 대체 텍스트가 있는 로컬 이미지만 포함할 수 있습니다.연동최신으로 이동언어마지막 확인라이브러리라이트불러오는 중…모델수정된 파일기타 동작새 대화새 버전일치하는 설정이 없습니다.표시할 노트가 없습니다.표시할 노트가 없습니다. 노트는 index.md가 있는 디렉터리입니다.아직 확인하지 않음Markdown 라이브러리를 열어 읽기를 시작하세요.Agent 설정 열기폴더 열기라이브러리 열기포트새로 고침관계 그래프관계 그래프 옵션릴리스 기록릴리스 노트다시 시작Locus를 다시 시작하면 업데이트가 완료됩니다.다시 시작하여 업데이트노트 검색검색 결과설정 검색설정 검색…사이드바에서 노트를 선택하세요.라이브러리 선택보내기설정설정 범주첨부 파일 표시소프트웨어 업데이트상태중지중지됨시스템 따름테마이 빌드는 자동으로 업데이트할 수 없습니다.생각도구Locus가 최신 버전입니다.자세히업데이트 실패업데이트백그라운드에서 찾은 업데이트는 묻지 않고 설치되며 다음 실행 시 적용됩니다.아이콘 업로드assets/파일 이름 형식의 링크만 사용하고, 링크 텍스트는 파일 이름과 같아야 합니다.버전보기VS Code완료됨작업 중…",
-	[]uint16{
-		6, 5, 12, 35, 5, 7, 7, 6, 18, 13, 81, 6, 22, 32, 19, 13,
-		26, 29, 6, 13, 100, 13, 43, 6, 13, 23, 49, 32, 13, 9, 27, 22,
-		19, 9, 6, 9, 6, 37, 26, 33, 56, 90, 6, 19, 6, 16, 15, 9,
-		19, 6, 16, 13, 10, 10, 36, 33, 85, 26, 61, 19, 13, 22, 6, 13,
-		16, 23, 16, 16, 13, 61, 32, 13, 13, 13, 16, 45, 22, 9, 6, 13,
-		20, 28, 6, 6, 9, 16, 6, 60, 6, 6, 32, 9, 19, 12, 106, 19,
-		112, 6, 6, 7, 9, 13,
-	})
+// textsKo are the messages without arguments in ko, one a line.
+var textsKo = i18n.NewTextLines(`
+정보
+Agent
+Agent 패널
+노트에 대해 질문하세요…
+Agent
+API 키
+API URL
+모양
+애플리케이션
+연결 적용
+Locus는 하루에 한 번 확인하고 새 버전이 있으면 알려 줍니다.
+뒤로
+업데이트 확인…
+자동으로 업데이트 확인
+업데이트 확인
+확인 중…
+업데이트 확인 중…
+노트 라이브러리 선택
+닫기
+설정 닫기
+대화를 시작하려면 설정에서 OpenAI 호환 API URL, API 키 및 모델을 구성하세요.
+참조 복사
+첨부 파일을 표시할 수 없습니다
+다크
+개발 빌드
+다운로드 및 설치
+자동으로 업데이트 다운로드 및 설치
+업데이트 다운로드 중…
+노트 편집
+편집기
+읽기 전용 탐색 사용
+캔버스 내보내기
+내보내기 폴더
+내보냄
+파일
+앞으로
+일반
+아이콘을 업데이트했습니다
+아이콘 업로드 실패
+이미지를 사용할 수 없음
+갤러리에 이미지를 하나 이상 추가하세요.
+갤러리에는 대체 텍스트가 있는 로컬 이미지만 포함할 수 있습니다.
+연동
+최신으로 이동
+언어
+마지막 확인
+라이브러리
+라이트
+불러오는 중…
+모델
+수정된 파일
+기타 동작
+새 대화
+새 버전
+일치하는 설정이 없습니다.
+표시할 노트가 없습니다.
+표시할 노트가 없습니다. 노트는 index.md가 있는 디렉터리입니다.
+아직 확인하지 않음
+Markdown 라이브러리를 열어 읽기를 시작하세요.
+Agent 설정 열기
+폴더 열기
+라이브러리 열기
+포트
+새로 고침
+관계 그래프
+관계 그래프 옵션
+릴리스 기록
+릴리스 노트
+다시 시작
+Locus를 다시 시작하면 업데이트가 완료됩니다.
+다시 시작하여 업데이트
+노트 검색
+검색 결과
+설정 검색
+설정 검색…
+사이드바에서 노트를 선택하세요.
+라이브러리 선택
+보내기
+설정
+설정 범주
+첨부 파일 표시
+소프트웨어 업데이트
+상태
+중지
+중지됨
+시스템 따름
+테마
+이 빌드는 자동으로 업데이트할 수 없습니다.
+생각
+도구
+Locus가 최신 버전입니다.
+자세히
+업데이트 실패
+업데이트
+백그라운드에서 찾은 업데이트는 묻지 않고 설치되며 다음 실행 시 적용됩니다.
+아이콘 업로드
+assets/파일 이름 형식의 링크만 사용하고, 링크 텍스트는 파일 이름과 같아야 합니다.
+버전
+보기
+VS Code
+완료됨
+작업 중…
+`)
 
-// textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts("关于AgentAgent 面板询问有关笔记的问题…AgentAPI 密钥API 地址外观应用应用连接设置Locus 每天检查一次，有新版本时会提示你。返回检查更新…自动检查更新检查更新正在检查…正在检查更新…选择笔记库关闭关闭设置在设置中配置 OpenAI 兼容的 API 地址、API 密钥和模型以开始对话。复制引用无法显示附件深色开发构建下载并安装自动下载并安装更新正在下载更新…编辑笔记编辑器启用只读发现导出画布导出目录已导出文件前进通用图标已更新上传图标失败图片不可用请在图库中至少添加一张图片。图库中只能包含带有替代文本的本地图片。集成跳到最新语言上次检查文档库浅色加载中…模型已修改的文件更多操作新建对话新版本没有匹配的设置。没有可显示的笔记。没有可见笔记。每篇笔记是包含 index.md 的目录。尚未检查打开 Markdown 文档库开始阅读。打开 Agent 设置打开所在目录打开文档库端口刷新关系图谱关系图谱选项版本历史更新说明重新启动重新启动 Locus 以完成更新。重新启动以更新搜索笔记搜索结果搜索设置搜索设置…在侧栏选择一篇笔记。选择文档库发送设置设置分类显示附件软件更新状态停止已停止跟随系统主题此版本无法自动更新。思考工具Locus 已是最新版本。详情更新失败更新后台发现的更新将直接安装，并在下次启动时生效。上传图标请仅填写 assets/文件名 链接，链接文字须与文件名一致。版本视图VS Code已完成处理中…",
-	[]uint16{
-		6, 5, 12, 30, 5, 10, 10, 6, 6, 18, 57, 6, 15, 18, 12, 15,
-		21, 15, 6, 12, 86, 12, 18, 6, 12, 15, 27, 21, 12, 9, 18, 12,
-		12, 9, 6, 6, 6, 15, 18, 15, 42, 57, 6, 12, 6, 12, 9, 6,
-		12, 6, 18, 12, 12, 9, 24, 27, 64, 12, 40, 19, 18, 15, 6, 6,
-		12, 18, 12, 12, 12, 37, 21, 12, 12, 12, 15, 30, 15, 6, 6, 12,
-		12, 12, 6, 6, 9, 12, 6, 30, 6, 6, 27, 6, 12, 6, 69, 12,
-		75, 6, 6, 7, 9, 12,
-	})
+// textsZhHans are the messages without arguments in zh-Hans, one a line.
+var textsZhHans = i18n.NewTextLines(`
+关于
+Agent
+Agent 面板
+询问有关笔记的问题…
+Agent
+API 密钥
+API 地址
+外观
+应用
+应用连接设置
+Locus 每天检查一次，有新版本时会提示你。
+返回
+检查更新…
+自动检查更新
+检查更新
+正在检查…
+正在检查更新…
+选择笔记库
+关闭
+关闭设置
+在设置中配置 OpenAI 兼容的 API 地址、API 密钥和模型以开始对话。
+复制引用
+无法显示附件
+深色
+开发构建
+下载并安装
+自动下载并安装更新
+正在下载更新…
+编辑笔记
+编辑器
+启用只读发现
+导出画布
+导出目录
+已导出
+文件
+前进
+通用
+图标已更新
+上传图标失败
+图片不可用
+请在图库中至少添加一张图片。
+图库中只能包含带有替代文本的本地图片。
+集成
+跳到最新
+语言
+上次检查
+文档库
+浅色
+加载中…
+模型
+已修改的文件
+更多操作
+新建对话
+新版本
+没有匹配的设置。
+没有可显示的笔记。
+没有可见笔记。每篇笔记是包含 index.md 的目录。
+尚未检查
+打开 Markdown 文档库开始阅读。
+打开 Agent 设置
+打开所在目录
+打开文档库
+端口
+刷新
+关系图谱
+关系图谱选项
+版本历史
+更新说明
+重新启动
+重新启动 Locus 以完成更新。
+重新启动以更新
+搜索笔记
+搜索结果
+搜索设置
+搜索设置…
+在侧栏选择一篇笔记。
+选择文档库
+发送
+设置
+设置分类
+显示附件
+软件更新
+状态
+停止
+已停止
+跟随系统
+主题
+此版本无法自动更新。
+思考
+工具
+Locus 已是最新版本。
+详情
+更新失败
+更新
+后台发现的更新将直接安装，并在下次启动时生效。
+上传图标
+请仅填写 assets/文件名 链接，链接文字须与文件名一致。
+版本
+视图
+VS Code
+已完成
+处理中…
+`)
 
-// textsZhHant are the messages without arguments in zh-Hant.
-var textsZhHant = i18n.NewTexts("關於AgentAgent 面板詢問有關筆記的問題…AgentAPI 金鑰API 位址外觀應用套用連線設定Locus 每天檢查一次，有新版本時會提示你。返回檢查更新…自動檢查更新檢查更新正在檢查…正在檢查更新…選擇筆記庫關閉關閉設定在設定中填入相容 OpenAI 的 API 位址、API 金鑰與模型即可開始對話。複製引用無法顯示附件深色開發版本下載並安裝自動下載並安裝更新正在下載更新…編輯筆記編輯器啟用唯讀發現匯出畫布匯出目錄已匯出檔案前進一般圖示已更新上傳圖示失敗圖片無法使用請在圖庫中至少加入一張圖片。圖庫中只能包含帶有替代文字的本機圖片。整合跳至最新語言上次檢查文件庫淺色載入中…模型已修改的檔案更多操作新增對話新版本沒有相符的設定。沒有可顯示的筆記。沒有可見筆記。每篇筆記是包含 index.md 的目錄。尚未檢查打開 Markdown 文件庫開始閱讀。打開 Agent 設定打開所在目錄打開文件庫連接埠重新整理關聯圖譜關聯圖譜選項版本歷史更新說明重新啟動重新啟動 Locus 以完成更新。重新啟動以更新搜尋筆記搜尋結果搜尋設定搜尋設定…在側邊欄選擇一篇筆記。選擇文件庫傳送設定設定類別顯示附件軟體更新狀態停止已停止跟隨系統主題此版本無法自動更新。思考工具Locus 已是最新版本。詳細資訊更新失敗更新背景發現的更新將直接安裝，並在下次啟動時生效。上傳圖示請僅填寫 assets/檔名 連結，連結文字須與檔名一致。版本檢視VS Code已完成處理中…",
-	[]uint16{
-		6, 5, 12, 30, 5, 10, 10, 6, 6, 18, 57, 6, 15, 18, 12, 15,
-		21, 15, 6, 12, 89, 12, 18, 6, 12, 15, 27, 21, 12, 9, 18, 12,
-		12, 9, 6, 6, 6, 15, 18, 18, 42, 57, 6, 12, 6, 12, 9, 6,
-		12, 6, 18, 12, 12, 9, 24, 27, 64, 12, 40, 19, 18, 15, 9, 12,
-		12, 18, 12, 12, 12, 37, 21, 12, 12, 12, 15, 33, 15, 6, 6, 12,
-		12, 12, 6, 6, 9, 12, 6, 30, 6, 6, 27, 12, 12, 6, 69, 12,
-		69, 6, 6, 7, 9, 12,
-	})
+// textsZhHant are the messages without arguments in zh-Hant, one a line.
+var textsZhHant = i18n.NewTextLines(`
+關於
+Agent
+Agent 面板
+詢問有關筆記的問題…
+Agent
+API 金鑰
+API 位址
+外觀
+應用
+套用連線設定
+Locus 每天檢查一次，有新版本時會提示你。
+返回
+檢查更新…
+自動檢查更新
+檢查更新
+正在檢查…
+正在檢查更新…
+選擇筆記庫
+關閉
+關閉設定
+在設定中填入相容 OpenAI 的 API 位址、API 金鑰與模型即可開始對話。
+複製引用
+無法顯示附件
+深色
+開發版本
+下載並安裝
+自動下載並安裝更新
+正在下載更新…
+編輯筆記
+編輯器
+啟用唯讀發現
+匯出畫布
+匯出目錄
+已匯出
+檔案
+前進
+一般
+圖示已更新
+上傳圖示失敗
+圖片無法使用
+請在圖庫中至少加入一張圖片。
+圖庫中只能包含帶有替代文字的本機圖片。
+整合
+跳至最新
+語言
+上次檢查
+文件庫
+淺色
+載入中…
+模型
+已修改的檔案
+更多操作
+新增對話
+新版本
+沒有相符的設定。
+沒有可顯示的筆記。
+沒有可見筆記。每篇筆記是包含 index.md 的目錄。
+尚未檢查
+打開 Markdown 文件庫開始閱讀。
+打開 Agent 設定
+打開所在目錄
+打開文件庫
+連接埠
+重新整理
+關聯圖譜
+關聯圖譜選項
+版本歷史
+更新說明
+重新啟動
+重新啟動 Locus 以完成更新。
+重新啟動以更新
+搜尋筆記
+搜尋結果
+搜尋設定
+搜尋設定…
+在側邊欄選擇一篇筆記。
+選擇文件庫
+傳送
+設定
+設定類別
+顯示附件
+軟體更新
+狀態
+停止
+已停止
+跟隨系統
+主題
+此版本無法自動更新。
+思考
+工具
+Locus 已是最新版本。
+詳細資訊
+更新失敗
+更新
+背景發現的更新將直接安裝，並在下次啟動時生效。
+上傳圖示
+請僅填寫 assets/檔名 連結，連結文字須與檔名一致。
+版本
+檢視
+VS Code
+已完成
+處理中…
+`)
 
 // texts returns the messages without arguments in lang, nil for a
 // language the catalog lacks.

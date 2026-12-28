@@ -136,7 +136,6 @@ func (a *application) syncCanvas() {
 }
 
 func (a *application) canvasView(cx *core.Scope) core.Node {
-	colors := ui.ColorsOf(cx)
 	return core.Show{
 		When: func() bool {
 			return a.getCanvasURL() != ""
@@ -192,9 +191,8 @@ func (a *application) canvasView(cx *core.Scope) core.Node {
 						Style: core.Style{Padding: core.All(16)},
 						Children: []core.Node{
 							core.Text{
-								Content:   a.canvasError,
-								Style:     ui.TypeBody,
-								StyleFunc: ui.Colored(colors.Danger),
+								Content: a.canvasError,
+								Style:   ui.TypeBody.Merge(core.Style{Color: core.ColorDanger}),
 							},
 						},
 					}
@@ -203,9 +201,8 @@ func (a *application) canvasView(cx *core.Scope) core.Node {
 					Style: core.Style{Padding: core.All(16)},
 					Children: []core.Node{
 						core.Text{
-							Content:   a.msg().Loading(),
-							Style:     ui.TypeBody,
-							StyleFunc: ui.Colored(colors.Muted),
+							Content: a.msg().Loading(),
+							Style:   ui.TypeBody.Merge(core.Style{Color: core.ColorTextMuted}),
 						},
 					},
 				}

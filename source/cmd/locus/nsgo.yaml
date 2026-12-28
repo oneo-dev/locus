@@ -6,6 +6,11 @@ icon:
   apple: ../../assets/icon.icon
   png: ../../assets/icon.png
 
+# Sign macOS packages ad hoc. NSGo leaves them unsigned without an identity,
+# and installed copies refuse an update whose signature does not verify.
+sign:
+  identity: "-"
+
 release:
   github: oneo-dev/locus
 

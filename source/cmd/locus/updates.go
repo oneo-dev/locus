@@ -241,7 +241,6 @@ func (a *application) updateAction() core.Node {
 // aboutCategory is the About page: the running version, update status and
 // release notes, and the automatic update preferences.
 func (a *application) aboutCategory(cx *core.Scope) ui.SettingsCategory {
-	colors := ui.ColorsOf(cx)
 	m := a.msg()
 	version := appVersion()
 	if version == "" {
@@ -265,9 +264,8 @@ func (a *application) aboutCategory(cx *core.Scope) ui.SettingsCategory {
 				Style: core.Style{Width: core.Pct(100), Gap: 8},
 				Children: []core.Node{
 					core.Text{
-						Content:   m.ReleaseNotes() + " · " + ver,
-						Style:     ui.TypeLabel,
-						StyleFunc: ui.Colored(colors.Text),
+						Content: m.ReleaseNotes() + " · " + ver,
+						Style:   ui.TypeLabel.Merge(core.Style{Color: core.ColorText}),
 					},
 					ui.TextView{
 						Markdown:   notes,

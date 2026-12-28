@@ -1,6 +1,7 @@
 package ui_test
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/nsgo-dev/nsgo/core"
@@ -112,6 +113,20 @@ func TestGraphViewLayoutHitTestZoomAndOpen(t *testing.T) {
 	app.DoublePress("id:graph-node-alpha/assets/doc.pdf")
 	if len(opened) != 1 {
 		t.Fatalf("non-openable node should not trigger OnOpen, opened=%v", opened)
+	}
+
+	// Theme colors differ only above the low 32 bits, so swapping one for
+	// another must recolor the node too.
+	fills := func(c core.Color) []core.DrawOp {
+		data := sample
+		data.Nodes = slices.Clone(sample.Nodes)
+		data.Nodes[0].Color = c
+		app.Post(func() { dataSig.Set(data) })
+		app.Settle()
+		return slices.Clone(app.Find("id:graph-canvas").Drawing.Ops)
+	}
+	if danger := fills(core.ColorDanger); slices.Equal(danger, fills(core.ColorAccent)) {
+		t.Fatal("graph kept its colors after a node's theme color changed")
 	}
 
 	// Empty graph renders empty state.

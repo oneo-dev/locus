@@ -213,7 +213,7 @@ func TestArchivedMetadataIsCustomProperty(t *testing.T) {
 		t.Fatal(err)
 	}
 	app := nsgotest.Start(t, func(cx *core.Scope) core.Node {
-		return noteMetadataPanel(cx, "", &node, ui.ColorsOf(cx).Surface())
+		return noteMetadataPanel("", &node, ui.ColorsOf(cx).Surface())
 	}, nsgotest.Size(500, 300))
 
 	if !hasText(app, "archived") || !hasText(app, "true") {

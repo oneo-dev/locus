@@ -312,7 +312,6 @@ func tiffOrientation(t []byte) int {
 // renderMarkdownImage resolves Markdown images from the note's bounded local
 // image cache without performing file I/O during frame construction.
 func (a *application) renderMarkdownImage(cx *core.Scope, img textview.Image) core.Node {
-	colors := ui.ColorsOf(cx)
 	return core.Dynamic(func(cx *core.Scope) core.Node {
 		a.trackImages()
 		bm := a.images[img.Src]
@@ -362,9 +361,8 @@ func (a *application) renderMarkdownImage(cx *core.Scope, img textview.Image) co
 			label = a.msg().ImageUnavailable()
 		}
 		return core.Text{
-			Content:   label,
-			Style:     ui.TypeCaption,
-			StyleFunc: ui.Colored(colors.Muted),
+			Content: label,
+			Style:   ui.TypeCaption.Merge(core.Style{Color: core.ColorTextMuted}),
 		}
 	})
 }

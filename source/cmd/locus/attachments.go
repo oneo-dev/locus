@@ -109,14 +109,12 @@ func (a *application) renderAttachments(cx *core.Scope, code string) core.Node {
 			Style: core.Style{Width: core.Pct(100), MinWidth: core.Pt(0), Gap: 2},
 			Children: []core.Node{
 				core.Text{
-					Content:   a.msg().CouldNotShowAttachments(),
-					Style:     ui.TypeBody,
-					StyleFunc: ui.Colored(colors.Danger),
+					Content: a.msg().CouldNotShowAttachments(),
+					Style:   ui.TypeBody.Merge(core.Style{Color: core.ColorDanger}),
 				},
 				core.Text{
-					Content:   a.msg().UseOnlyAssetsLinks(),
-					Style:     ui.TypeCaption,
-					StyleFunc: ui.Colored(colors.Muted),
+					Content: a.msg().UseOnlyAssetsLinks(),
+					Style:   ui.TypeCaption.Merge(core.Style{Color: core.ColorTextMuted}),
 				},
 			},
 		}
@@ -148,11 +146,10 @@ func (a *application) renderAttachments(cx *core.Scope, code string) core.Node {
 			},
 			OnPress: func() { a.revealAttachment(item) },
 			Children: []core.Node{
-				ui.Icon(lucide.File, 16, colors.Muted),
+				core.Icon{SVG: lucide.File(), Style: core.Style{Width: core.Pt(16), Height: core.Pt(16), Color: core.ColorTextMuted}},
 				core.Text{
-					Content:   item.name,
-					Style:     ui.TypeBody.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)}),
-					StyleFunc: ui.Colored(colors.Text),
+					Content: item.name,
+					Style:   ui.TypeBody.Merge(core.Style{FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0), Color: core.ColorText}),
 				},
 			},
 		})
