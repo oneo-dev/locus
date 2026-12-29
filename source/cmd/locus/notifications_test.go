@@ -2,7 +2,9 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"testing"
+	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
@@ -38,6 +40,42 @@ func TestNoticesRenderAsToasts(t *testing.T) {
 	app.Settle()
 	if len(a.notices) != 0 {
 		t.Fatal("an empty message queued a notice")
+	}
+}
+
+// Enter pressed again after it closed a notice leaves the ones beside it.
+func TestASecondEnterLeavesTheNextNotice(t *testing.T) {
+	for i, closed := range []string{"One", "Two", "Three"} {
+		for _, button := range []string{"close", "action"} {
+			t.Run(closed+" "+button, func(t *testing.T) {
+				a := &application{cfg: preferences.Default()}
+				a.cfg.Language = "en"
+				ran := 0
+				// Notices with an action stay until they are closed.
+				for _, title := range []string{"One", "Two", "Three"} {
+					a.actionNotice(title, "", "Run", func() { ran++ })
+				}
+				app := nsgotest.Start(t, func(cx *core.Scope) core.Node {
+					return a.root(cx)
+				}, nsgotest.Size(650, 400), nsgotest.Environment(core.Environment{OS: core.OSLinux, Idiom: core.IdiomDesktop}))
+				app.Advance(time.Second)
+
+				target := fmt.Sprintf("id:%s-%s", closed, button)
+				app.Focus(target)
+				for _, press := range []string{"first", "second"} {
+					app.Key("Enter")
+					app.Advance(time.Second)
+					for j, title := range []string{"One", "Two", "Three"} {
+						if got := app.Exists("id:" + title); got != (i != j) {
+							t.Fatalf("after the %s Enter on %s, notice %s shown = %v", press, target, title, got)
+						}
+					}
+				}
+				if want := map[string]int{"close": 0, "action": 1}[button]; ran != want {
+					t.Fatalf("actions ran %d times, want %d", ran, want)
+				}
+			})
+		}
 	}
 }
 
