@@ -7,6 +7,11 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/nsgo-dev/nsgo/core"
+	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/oneo-dev/locus/internal/library"
+	"github.com/oneo-dev/locus/internal/preferences"
 )
 
 func TestResourcePathKeepsFileNameBytes(t *testing.T) {
@@ -86,5 +91,63 @@ func TestOrientedImageBounds(t *testing.T) {
 	}
 	if got := o.At(0, 1); got != (color.NRGBA{G: 255, A: 255}) {
 		t.Errorf("At(0,1) = %v", got)
+	}
+}
+
+// Whatever a picture's size, what follows it starts right below what is shown.
+func TestImageLeavesNoGapBelow(t *testing.T) {
+	const picture = "![Picture](assets/picture.png)"
+	for _, layout := range []struct{ name, body string }{
+		{"paragraph", picture + "\n\nafter"},
+		{"list", "- " + picture + "\n- after"},
+		{"table", "| a |\n| --- |\n| " + picture + " |\n\nafter"},
+		{"gallery", "```gallery\n" + picture + "\n```\n\nafter"},
+	} {
+		// The first picture is narrower than the column and sets the spacing.
+		var spacing core.Points
+		for i, size := range []image.Point{{400, 300}, {400, 3000}, {1600, 900}, {1600, 2400}} {
+			t.Run(fmt.Sprintf("%s/%dx%d", layout.name, size.X, size.Y), func(t *testing.T) {
+				root := t.TempDir()
+				if err := os.MkdirAll(filepath.Join(root, "note", "assets"), 0700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(filepath.Join(root, "note", "index.md"), []byte(layout.body), 0600); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(filepath.Join(root, "note", "assets", "picture.png"), iconPNG(t, size.X, size.Y), 0600); err != nil {
+					t.Fatal(err)
+				}
+				a := &application{cfg: preferences.Default()}
+				a.cfg.Language = "english"
+				a.model.Root, a.model.Selected = root, "note"
+				a.model.Notes = []*library.Note{{Path: "note", Title: "Note"}}
+				a.model.Document.Body = layout.body
+				a.loadImages()
+				<-a.imageReady
+				a.images = a.imageLoad
+				if a.images["assets/picture.png"] == nil {
+					t.Fatal("picture not loaded")
+				}
+
+				app := nsgotest.Start(t, func(cx *core.Scope) core.Node { return a.content(cx) }, nsgotest.Size(1100, 800))
+				views := app.Query("label:Picture")
+				if len(views) == 0 {
+					t.Fatalf("picture not shown: %v", app.Texts())
+				}
+				shown := views[len(views)-1].WindowFrame() // The innermost view is the picture.
+				if layout.name == "paragraph" {
+					scale := min(1, 800/core.Points(size.X))
+					if want := (core.Size{Width: core.Points(size.X) * scale, Height: core.Points(size.Y) * scale}); shown.Size != want {
+						t.Errorf("picture is %v, want %v", shown.Size, want)
+					}
+				}
+				got := app.Find("text:after").WindowFrame().Origin.Y - shown.Origin.Y - shown.Size.Height
+				if i == 0 {
+					spacing = got
+				} else if got != spacing {
+					t.Errorf("text starts %v below the picture, want %v", got, spacing)
+				}
+			})
+		}
 	}
 }
